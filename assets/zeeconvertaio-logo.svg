@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 280">
+  <rect x="8" y="8" width="264" height="264" rx="62" fill="#10233F"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 66a91 91 0 0 1 115 48" stroke="#12B8B0" stroke-width="13"/>
+    <path d="m207 97 3 20-20-3" stroke="#12B8B0" stroke-width="13"/>
+    <path d="M197 193a91 91 0 0 1-122-1" stroke="#B4E85A" stroke-width="13"/>
+    <path d="m72 207 1-21 19 8" stroke="#B4E85A" stroke-width="13"/>
+  </g>
+  <path d="M103 102h71v18l-46 57h47v20H99v-18l47-57h-43z" fill="#F5F8FC"/>
+  <text x="320" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-3" fill="#10233F">ZeeConvert</text>
+  <text x="324" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="7" fill="#527087">ALL YOUR FILES. ONE RIGHT-CLICK.</text>
+</svg>

@@ -1,0 +1,52 @@
+name: Release
+
+# Releasing is: bump $Version in ZeeConvert-AIO.ps1, commit, push to main.
+# Installed copies check the latest release once a day and offer to update.
+# A version is released once; pushes whose version is already released only build.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path ZeeConvert-AIO.ps1 -Pattern "^\`$Version = '([\d.]+)'").Matches[0].Groups[1].Value
+          "tag=v$v" >> $env:GITHUB_OUTPUT
+
+      - name: Build installer
+        shell: powershell
+        env:
+          SIGNING_PFX: ${{ secrets.SIGNING_PFX }}
+          SIGNING_PFX_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
+        run: ./build-installer.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeeConvert-AIO-Setup-${{ steps.version.outputs.tag }}
+          path: ZeeConvert-AIO-Setup.exe
+          if-no-files-found: error
+
+      - name: Publish release (new versions only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        shell: bash
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already released."; exit 0; fi
+          gh release create "$TAG" ZeeConvert-AIO-Setup.exe --target "$GITHUB_SHA" --title "${TAG#v}" --generate-notes --latest
